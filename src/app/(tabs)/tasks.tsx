@@ -2,6 +2,7 @@ import { getAllTasks } from '@/data/tasks';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Button, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import TaskItem from '../../components/task-item';
 import { Task } from '../../types/task';
 
 export default function TasksScreen() {
@@ -115,18 +116,9 @@ const loadTasks = useCallback(async () => {
         ListEmptyComponent={
           <Text style={styles.empty}>Aucune tâche trouvée.</Text>
         }
-        renderItem={({ item }) => (
-          <Pressable
-            style={styles.card}
-            onPress={() => router.push(`/tasks/${item.id}`)}
-          >
-            <Text style={styles.taskTitle}>{item.title}</Text>
-            <Text style={styles.details}>{item.subject}</Text>
-            <Text style={styles.details}>Date limite : {item.dueDate}</Text>
-            <Text style={styles.priority}>Priorité : {item.priority}</Text>
-            <Text style={styles.status}>État : {item.status}</Text>
-          </Pressable>
-        )} />)}
+        renderItem={({ item }) => <TaskItem item={item} />}
+        
+        />)}
     </View>
   );}
 
