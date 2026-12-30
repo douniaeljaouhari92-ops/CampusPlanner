@@ -76,49 +76,36 @@ export const initialTasks: Task[] = [
 ];
 
 const addedTasks: Task[] = [];
-
 export const getAllTasks = (): Task[] => {
-  return [...initialTasks, ...addedTasks];
-};
+  return [...initialTasks, ...addedTasks];};
 
 export const addLocalTask = (task: Task): void => {
-  addedTasks.unshift(task);
-};
+  addedTasks.unshift(task);};
 
 export const updateLocalTask = (updatedTask: Task): void => {
   const index = initialTasks.findIndex(
-    (task) => task.id === updatedTask.id
-  );
+    (task) => task.id === updatedTask.id);
 
   if (index !== -1) {
     initialTasks[index] = updatedTask;
-    return;
-  }
+    return;}
 
   const addedIndex = addedTasks.findIndex(
-    (task) => task.id === updatedTask.id
-  );
+    (task) => task.id === updatedTask.id);
 
   if (addedIndex !== -1) {
-    addedTasks[addedIndex] = updatedTask;
-  }
-};
+    addedTasks[addedIndex] = updatedTask;}};
 
 export const deleteLocalTask = (id: string): void => {
   const initialIndex = initialTasks.findIndex(
-    (task) => task.id === id
-  );
+    (task) => task.id === id );
 
   if (initialIndex !== -1) {
     initialTasks.splice(initialIndex, 1);
-    return;
-  }
+    return;}
 
   const addedIndex = addedTasks.findIndex(
-    (task) => task.id === id
-  );
+    (task) => task.id === id );
 
   if (addedIndex !== -1) {
-    addedTasks.splice(addedIndex, 1);
-  }
-};
+    addedTasks.splice(addedIndex, 1);}};
